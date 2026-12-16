@@ -6,11 +6,12 @@
 //            PDF page 31 and page 116;
 //          month 8 from the September 2026 Board Packet, PDF page 31;
 //          month 9 from the October 2026 Board Packet, PDF page 112;
-//          month 10 from the November 2026 Board Packet, PDF page 76.
-// Months 1-9 were measured with the same raster pass. Month 10's chart is
-// vector, so its bar heights were read exactly from the PDF geometry
-// (pdftocairo -svg) against the gridlines; the raw total was within 0.01% of
-// the official figure, so the seam is negligible.
+//          month 10 from the November 2026 Board Packet, PDF page 76;
+//          month 11 from the December 2026 Board Packet, PDF page 49.
+// Months 1-9 were measured with the same raster pass. The charts for months
+// 10-11 are vector, so their bar heights were read exactly from the PDF
+// geometry (pdftocairo -svg) against the gridlines; each raw total was within
+// 0.02% of the official figure, so the seam is negligible.
 //
 // Months 1-5 were re-measured because the original pass read several small
 // bars as zero - routes 92, 93, 95 and 120 had zero-trip months, which is not
@@ -106,6 +107,7 @@ const OFFICIAL_TOTALS = {
   8: 304748,
   9: 319533,
   10: 352539,
+  11: 304470,
 };
 
 // Estimated monthly passenger trips by route and service-day category.
@@ -390,6 +392,34 @@ const ESTIMATES = {
     "120": { weekday: 300, saturday: 0, sunday: 0 },
     "200": { weekday: 500, saturday: 0, sunday: 0 },
   },
+  11: {
+    orbt: { weekday: 44400, saturday: 5000, sunday: 5100 },
+    "3": { weekday: 16600, saturday: 1600, sunday: 1700 },
+    "4": { weekday: 27700, saturday: 2600, sunday: 2800 },
+    "5": { weekday: 6700, saturday: 800, sunday: 0 },
+    "8": { weekday: 3800, saturday: 500, sunday: 0 },
+    "11": { weekday: 7900, saturday: 1000, sunday: 1100 },
+    "13": { weekday: 12900, saturday: 1300, sunday: 1300 },
+    "14": { weekday: 6600, saturday: 700, sunday: 0 },
+    "15": { weekday: 9000, saturday: 1300, sunday: 1500 },
+    "18": { weekday: 43700, saturday: 4500, sunday: 5300 },
+    "24": { weekday: 26700, saturday: 2900, sunday: 2400 },
+    "26": { weekday: 5900, saturday: 300, sunday: 300 },
+    "30": { weekday: 13000, saturday: 1800, sunday: 1700 },
+    "35": { weekday: 5500, saturday: 500, sunday: 400 },
+    "36": { weekday: 2200, saturday: 200, sunday: 200 },
+    "41": { weekday: 5900, saturday: 0, sunday: 0 },
+    "43": { weekday: 5900, saturday: 1000, sunday: 0 },
+    "55": { weekday: 4200, saturday: 300, sunday: 0 },
+    "92": { weekday: 500, saturday: 0, sunday: 0 },
+    "93": { weekday: 200, saturday: 0, sunday: 0 },
+    "94": { weekday: 500, saturday: 0, sunday: 0 },
+    "95": { weekday: 200, saturday: 0, sunday: 0 },
+    "97": { weekday: 700, saturday: 0, sunday: 0 },
+    "106": { weekday: 2700, saturday: 0, sunday: 0 },
+    "120": { weekday: 300, saturday: 0, sunday: 0 },
+    "200": { weekday: 300, saturday: 0, sunday: 0 },
+  },
 };
 
 const records = [];
@@ -426,13 +456,13 @@ const data = {
     name: "Metro's monthly Board Packets",
     url: "https://www.ometro.com/board-of-directors/#board-agendas",
     note: "Approximate route-level trips estimated from bar heights on the monthly Ridership by Route charts; values rounded to the nearest 100.",
-    asOf: "2026-10",
-    dataThrough: "October 2026",
+    asOf: "2026-11",
+    dataThrough: "November 2026",
     // Retained as provenance for anyone reading the data file directly. The
     // footer no longer renders it: the list grew a packet every month and
     // crowded out the caveat that actually matters, which is that these are
     // estimates. The per-month sources are also in this script's header.
-    pages: "June packet PDF pages 101-103 (Jan-May), July packet PDF page 31 (Jun), August packet PDF page 116 (Jul), September packet PDF page 31 (Aug), October packet PDF page 112 (Sep), November packet PDF page 76 (Oct)",
+    pages: "June packet PDF pages 101-103 (Jan-May), July packet PDF page 31 (Jun), August packet PDF page 116 (Jul), September packet PDF page 31 (Aug), October packet PDF page 112 (Sep), November packet PDF page 76 (Oct), December packet PDF page 49 (Nov)",
     method: "Bar-height estimate calibrated to each chart axis and scaled to monthly system totals.",
   },
   routes: ROUTES.map((route) => ({ ...route, estimated: true })),

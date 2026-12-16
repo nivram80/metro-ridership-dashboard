@@ -1,11 +1,11 @@
 {
   "title": "Omaha Metro — Fixed-Route Passenger Trips",
   "source": {
-    "name": "Metro November 2026 Board Packet",
-    "url": "https://www.ometro.com/november-2026-board-packet/",
+    "name": "Metro December 2026 Board Packet",
+    "url": "https://www.ometro.com/december-2026-board-packet/",
     "note": "Monthly system-wide fixed-route trips read from the Board Packet ridership chart.",
-    "asOf": "2026-10",
-    "dataThrough": "October 2026"
+    "asOf": "2026-11",
+    "dataThrough": "November 2026"
   },
   "routes": [
     {
@@ -578,6 +578,12 @@
       "year": 2026,
       "month": 10,
       "trips": 352539
+    },
+    {
+      "routeId": "system",
+      "year": 2026,
+      "month": 11,
+      "trips": 304470
     }
   ]
 }
